@@ -22,6 +22,7 @@ body {
     font-size: 1.3rem;
     line-height: 1.5;
     text-align: center;
+    position: relative;
 }
 
 header {
@@ -92,7 +93,7 @@ sub {
 #myVideo {
     display: block;
     margin: 0 auto;
-    border-radius: 5px;
+    border-radius: 12px;
     margin-top: 2rem;
     width: 50%;
     max-width: 200px;
@@ -197,11 +198,11 @@ main{
     line-height: 1.7;
 }
 .side-gallery{
-    position:fixed;
+    position:absolute;
     top:150px;
     display:flex;
     flex-direction: column;
-    gap:16px;
+    gap: 18px;
     z-index:5;
 }
 .side-gallery.left{
@@ -211,17 +212,52 @@ main{
     right: -105px;
 }
 .side-gallery img{
-    width: 150px;
-    height: 190px;
-    object-fit: cover;
+    display: block;
+    width: 240px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: contain;
+    padding: 5px;
 border:5px solid white;
 border-radius:5px;
 box-shadow: 0 4px 14px #0003;
 transition: transform 0.4s ease;
 }
 .side-gallery.left:hover{
-    transform: translateX(105px);  
+    transform: translateX(105px) scale(1.05) rotate(0deg);  
 }
 .side-gallery.right:hover{
-    transform: translateX(-105px);  
+    transform: translateX(-105px) scale(1.05) rotate(0deg);  
+}
+
+.side-gallery.left img:nth-child(odd){
+    transform: rotate(-6deg);
+}
+.side-gallery.left img:nth-child(even){
+    transform: rotate(6deg);
+}
+.side-gallery.right img:nth-child(odd){
+    transform:rotate(6deg);
+}
+.side-gallery.right img:nth-child(even){
+    transform:rotate(-6deg);
+}
+.usi{
+    display: block;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto;
+    width: 400px;
+    height:auto;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.home-e{
+    width: min(90% - 32px,1300px);
+    margin:24px auto;
+    height: auto;
+    padding:2px;
+    border-radius:16px;
+    background: #34045c
+
 }
